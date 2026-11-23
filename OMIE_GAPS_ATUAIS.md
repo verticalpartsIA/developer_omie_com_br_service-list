@@ -1,6 +1,6 @@
 # Gaps atuais do estudo Omie
 
-Data da revisão: 2026-11-16
+Data da revisão: 2026-11-23
 
 Comparação entre o conhecimento já registrado neste repositório e a lista oficial atual de serviços do Omie.
 
@@ -63,7 +63,7 @@ O estudo anterior já reconhecia esse gap agregado.
 
 ## Observações do radar automático
 
-### Issue #18 (2026-09-26) — sem gap acionável identificado; causa raiz confirmada
+### Issue #18 (2026-09-26) — sem gap acionável identificado; a causa raiz confirmada
 
 O radar (`omie-docs-drift.yml`) comparou a captura de `2026-09-26T16:35:30Z` com a de `2026-09-26T18:31:26Z` e reportou:
 
@@ -88,6 +88,8 @@ Como a issue não trouxe diffs de campo por serviço (apenas a lista de URLs cuj
 
 **Reconfirmação em 2026-11-16**: issue permanece aberta, corpo idêntico ao analisado anteriormente (mesmo `omie-drift-hash`), sem informação nova. Nenhum gap por módulo foi adicionado/removido/alterado por causa desta issue nesta revisão. Esta curadoria comentou novamente e tentará fechá-la via `gh_api_call` break-glass nesta mesma execução; se recusado novamente pelo mesmo motivo (`GITHUB_ALLOW_BREAK_GLASS=false`), o fechamento efetivo continua dependendo de ação manual de um humano com permissão — já são 8 revisões semanais consecutivas tentando fechar esta issue sem sucesso.
 
+**Reconfirmação em 2026-11-23**: issue permanece aberta, corpo idêntico ao analisado anteriormente (mesmo `omie-drift-hash`), sem informação nova. Nenhum gap por módulo foi adicionado/removido/alterado por causa desta issue nesta revisão. Esta curadoria comentou novamente e tentará fechá-la via `gh_api_call` break-glass nesta mesma execução; se recusado novamente pelo mesmo motivo (`GITHUB_ALLOW_BREAK_GLASS=false`), o fechamento efetivo continua dependendo de ação manual de um humano com permissão — já são 9 revisões semanais consecutivas tentando fechar esta issue sem sucesso.
+
 ### Issue #20 (2026-10-08) — drift pós-correção do nonce; sem gap acionável confirmado, mas padrão não totalmente explicado
 
 O radar comparou a captura de `2026-10-07T16:27:09Z` com a de `2026-10-08T16:27:31Z` e reportou:
@@ -95,7 +97,7 @@ O radar comparou a captura de `2026-10-07T16:27:09Z` com a de `2026-10-08T16:27:
 - Contagem de serviços: 138 → 138 (sem serviço novo, sem serviço removido).
 - 76 das 138 páginas de serviço marcadas como "conteúdo alterado" (lista cobrindo principalmente `crm/`, `estoque/`, `financas/` e `geral/`), no mesmo intervalo de ~24h.
 
-Diferente da Issue #18, esta captura ocorreu depois da correção do nonce CSP descrita acima (já confirmada presente em `main`). Isso significa que a explicação anterior ("toda página muda por causa do nonce volátil") não se aplica mais integralmente aqui — e ainda assim quase 55% das páginas foram sinalizadas como alteradas em ~24h, sem nenhuma mudança líquida na contagem de serviços.
+Diferente da Issue #18, esta captura ocorreu depois da correção do nonce CSP descrita acima (já confirmada presente em `main`). Isso significa que a explicação anterior ("toda a página muda por causa do nonce volátil") não se aplica mais integralmente aqui — e ainda assim quase 55% das páginas foram sinalizadas como alteradas em ~24h, sem nenhuma mudança líquida na contagem de serviços.
 
 Não foi possível confirmar o que de fato mudou em cada página: a issue traz apenas a lista de URLs cujo hash mudou, sem diff de conteúdo por campo, e esta curadoria não dispõe de ferramenta para ler os logs/artefatos da execução do workflow (`gh_get_workflow_run` só retorna status/jobs, não o diff interno que `watcher.py` já calcula em `changed_service_pages[].diff_preview`). Portanto, não há evidência suficiente para registrar um gap de campo específico por módulo, mas também não há base para concluir com segurança que se trata apenas de ruído cosmético, como no caso anterior — pode haver alguma outra fonte de volatilidade nas páginas (ex.: outro token dinâmico, timestamp de geração, ordenação não determinística) que a correção do nonce não cobre.
 
@@ -110,6 +112,8 @@ Nenhum item foi adicionado, removido ou alterado nas seções de gaps por módul
 **Reconfirmação em 2026-11-09**: issue permanece aberta, corpo idêntico, sem informação nova. A recomendação de incluir `diff_preview` no corpo da issue do workflow continua pendente e fora do escopo desta curadoria. Esta curadoria comentou novamente e tentará fechá-la via `gh_api_call` break-glass nesta mesma execução.
 
 **Reconfirmação em 2026-11-16**: issue permanece aberta, corpo idêntico ao analisado anteriormente (mesmo `omie-drift-hash`), sem informação nova. Nenhum gap por módulo foi adicionado/removido/alterado por causa desta issue nesta revisão. Esta curadoria comentou novamente e tentará fechá-la via `gh_api_call` break-glass nesta mesma execução; se recusado novamente pelo mesmo motivo (`GITHUB_ALLOW_BREAK_GLASS=false`), o fechamento efetivo continua dependendo de ação manual de um humano com permissão.
+
+**Reconfirmação em 2026-11-23**: issue permanece aberta, corpo idêntico ao analisado anteriormente (mesmo `omie-drift-hash`), sem informação nova. A recomendação de incluir `diff_preview` no corpo da issue do workflow continua pendente e fora do escopo desta curadoria. Nenhum gap por módulo foi adicionado/removido/alterado por causa desta issue nesta revisão. Esta curadoria comentou novamente e tentará fechá-la via `gh_api_call` break-glass nesta mesma execução; se recusado novamente pelo mesmo motivo (`GITHUB_ALLOW_BREAK_GLASS=false`), o fechamento efetivo continua dependendo de ação manual de um humano com permissão.
 
 ### Issues #21 (2026-10-22) e #22 (2026-10-24) — provável quebra do próprio radar, não mudança real de documentação
 
@@ -135,6 +139,8 @@ Esta curadoria não tem ferramentas para investigar `.py`, logs de workflow ou f
 **Reconfirmação em 2026-11-09**: ambas as issues permanecem abertas, corpos idênticos aos analisados em 2026-11-02 (mesmos `omie-drift-hash`), sem informação nova. O alerta operacional acima continua válido e não verificado por um humano — já se passaram 3 revisões semanais (2026-10-26, 2026-11-02, 2026-11-09) com a captura do radar aparentemente zerada (contagem 0 → 0 na issue mais recente), o que reforça a hipótese de falha de scraping/captura em vez de mudança real de documentação. Nenhum gap de módulo foi adicionado/removido por causa destas issues nesta revisão. Comentários registrados em ambas; tentativa de fechamento via `gh_api_call` será feita nesta mesma execução, sujeita ao mesmo bloqueio de break-glass de sempre.
 
 **Reconfirmação em 2026-11-16**: ambas as issues permanecem abertas, corpos idênticos aos analisados em 2026-11-09 (mesmos `omie-drift-hash`), sem informação nova. O alerta operacional acima continua válido e não verificado por um humano — já se passaram 4 revisões semanais (2026-10-26, 2026-11-02, 2026-11-09, 2026-11-16) com a captura do radar aparentemente zerada, sem nenhum sinal de que o problema de scraping tenha sido corrigido. Nenhum gap de módulo foi adicionado/removido por causa destas issues nesta revisão. Comentários registrados em ambas; tentativa de fechamento via `gh_api_call` será feita nesta mesma execução, sujeita ao mesmo bloqueio de break-glass de sempre.
+
+**Reconfirmação em 2026-11-23**: ambas as issues permanecem abertas, corpos idênticos aos analisados em 2026-11-16 (mesmos `omie-drift-hash`), sem informação nova. O alerta operacional acima continua válido e não verificado por um humano — já se passaram 5 revisões semanais (2026-10-26, 2026-11-02, 2026-11-09, 2026-11-16, 2026-11-23) com a captura do radar aparentemente zerada, sem nenhum sinal de que o problema de scraping tenha sido corrigido. Nenhum gap de módulo foi adicionado/removido por causa destas issues nesta revisão. Comentários registrados em ambas; tentativa de fechamento via `gh_api_call` será feita nesta mesma execução, sujeita ao mesmo bloqueio de break-glass de sempre.
 
 ## Regra daqui em diante
 
